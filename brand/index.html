@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هوية تمّت البصرية · الإصدار 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--canvas:#EEF0F3;--surface:#FFFFFF;--sunken:#E6E8EC;--line:#E2E4E8;--ink:#121316;--ink2:#5C616A;--ink3:#9DA2AA;
+--brand:#2F5BEA;--brandStrong:#1F3FB8;--brandSoft:#E7EDFF;--success:#2FBF71;--successSoft:#D8F6E5;--warning:#E9A800;--warningSoft:#FCF0CC;--danger:#EE3F2C;--dangerSoft:#FDE1DC;
+--r-card:26px;--r-sheet:34px;--r-small:12px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif}
+.lat{font-family:"IBM Plex Sans",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{position:sticky;top:0;z-index:10;background:var(--canvas);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
+header.top .brandline{display:flex;align-items:center;gap:10px;font-weight:700}
+header.top .brandline svg{height:26px;width:auto}
+header.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+header.top nav a{color:var(--ink2);text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+header.top nav a:hover{background:var(--surface);color:var(--ink)}
+section{padding:clamp(40px,7vw,84px) 0 0}
+.card{background:var(--surface);border-radius:var(--r-card);padding:clamp(20px,3.4vw,40px);box-shadow:0 14px 34px -22px rgba(18,19,22,.22)}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--brand);font-weight:600;font-size:13px;letter-spacing:.02em}
+.kicker b{font:600 12px "IBM Plex Mono",monospace;background:var(--brandSoft);padding:2px 8px;border-radius:999px}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.3;margin:8px 0 10px}
+h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.lede{color:var(--ink2);max-width:62ch;margin:0 0 26px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+small,.muted{color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sunken);color:var(--ink2)}
+.tag.do{background:var(--successSoft);color:#14713F}.tag.dont{background:var(--dangerSoft);color:#A6261A}
+
+/* cover */
+.cover{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.cover{grid-template-columns:minmax(0,1fr)}}
+.cover .card{display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:clamp(40px,6vw,72px);font-weight:700;line-height:1.1}
+.cover h1 span{color:var(--brand)}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stage{background:var(--ink);border-radius:var(--r-card);display:grid;place-items:center;min-height:360px;position:relative;overflow:hidden}
+.stage svg{width:min(70%,380px);height:auto}
+.stage .gridlines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.stage .mk .d{animation:dot 3.2s var(--ease) infinite}
+.stage .mk .d:nth-of-type(2){animation-delay:.18s}
+@keyframes dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+.stage .mk .d{transform-box:fill-box;transform-origin:center}
+
+/* logo */
+.logo-hero{display:grid;place-items:center;background:var(--surface);border-radius:var(--r-card);padding:46px 20px;position:relative}
+.logo-hero svg{width:min(78%,460px);height:auto}
+.anat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:700px){.anat{grid-template-columns:minmax(0,1fr)}}
+.anat div{background:var(--sunken);border-radius:var(--r-small);padding:14px 16px}
+.anat b{display:block;margin-bottom:2px}
+.construct{background:#fff;border-radius:var(--r-card);padding:26px;display:grid;place-items:center}
+.construct svg{width:100%;max-width:520px;height:auto}
+.variants .v{border-radius:var(--r-card);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.variants .v svg{width:62%;height:auto}
+.variants .v .lbl{position:absolute;inset:auto 16px 14px;display:flex;justify-content:space-between;font-size:12.5px}
+.v.light{background:#fff}.v.canvas{background:var(--canvas);border:1px solid var(--line)}.v.dark{background:var(--ink);color:#c9ccd2}.v.brand{background:var(--brand);color:#dfe6ff}
+.v.light .lbl,.v.canvas .lbl{color:var(--ink2)}
+.icons{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
+.icons figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+.donts .d{background:#fff;border-radius:var(--r-card);padding:18px;display:flex;flex-direction:column;gap:10px}
+.donts .d .box{height:120px;border-radius:var(--r-small);background:var(--canvas);display:grid;place-items:center;overflow:hidden;position:relative}
+.donts .d .box svg{width:55%;height:auto}
+.donts .d .box::after{content:"";position:absolute;inset:10px;border-radius:8px;border:2px solid transparent}
+.donts .x{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+
+/* colour */
+.sw{border-radius:var(--r-card);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.sw .chip{height:120px;padding:14px 16px;display:flex;align-items:flex-end;font-weight:600}
+.sw .info{padding:12px 16px 16px;font-size:13px;display:grid;gap:2px}
+.sw .info b{font-size:15px}
+.scale{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-radius:var(--r-small);overflow:hidden;margin-top:16px}
+.scale div{height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:500 10.5px "IBM Plex Mono",monospace}
+.ratio{display:flex;height:46px;border-radius:999px;overflow:hidden;margin-top:18px}
+.ratio div{display:grid;place-items:center;font-size:12px;font-weight:600}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair{border-radius:var(--r-small);padding:14px;font-size:13px;font-weight:600}
+.pair span{display:block;font:500 11px "IBM Plex Mono",monospace;opacity:.8;margin-top:4px}
+
+/* type */
+.specimen{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.specimen{grid-template-columns:minmax(0,1fr)}}
+.big-aa{font-size:clamp(64px,10vw,132px);line-height:1;font-weight:600}
+.weights{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:22px}
+.tscale .row{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.tscale .row:last-child{border:0}
+.tscale .row small{font:500 12px "IBM Plex Mono",monospace;color:var(--ink3)}
+@media(max-width:600px){.tscale .row{grid-template-columns:minmax(0,1fr)}}
+.plate{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-weight:600}
+.plate span{padding:4px 12px}.plate span+span{border-inline-start:2px solid var(--ink)}
+
+/* shape */
+.radii{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.radii div{background:var(--brandSoft);border:2px solid var(--brand);width:110px;height:84px;display:grid;place-items:end center;padding-bottom:8px;font:500 11px "IBM Plex Mono",monospace;color:var(--brandStrong)}
+.spacing{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.spacing div{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px "IBM Plex Mono",monospace;color:var(--ink2)}
+.spacing i{display:block;background:var(--brand);border-radius:3px;width:28px}
+.shadows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:10px}
+.shadows div{background:#fff;border-radius:20px;height:110px;display:grid;place-items:center;font-size:13px;color:var(--ink2)}
+
+/* components */
+.btn{height:56px;border-radius:999px;border:0;padding:0 28px;font:600 16px "IBM Plex Sans Arabic",sans-serif;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .15s var(--ease),background .25s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.brand{background:var(--brand);color:#fff}
+.btn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.circle{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(18,19,22,.05),inset 0 0 0 1px var(--line)}
+.circle svg{width:22px;height:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:500;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.chips span.on{background:var(--ink);color:#fff;box-shadow:none}
+.phone{width:320px;max-width:100%;margin:0 auto;border-radius:44px;background:#0D0E10;padding:12px;box-shadow:0 30px 60px -28px rgba(18,19,22,.45)}
+.phone .scr{border-radius:34px;background:var(--canvas);overflow:hidden;height:640px;display:flex;flex-direction:column}
+.phone .sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:12px;font-weight:600}
+.phone .hd{padding:6px 18px 10px;display:flex;align-items:center;gap:10px}
+.phone .hd svg{height:22px;width:auto}
+.phone .hd b{font-size:17px}
+.phone .hd small{margin-inline-start:auto;font:500 11px "IBM Plex Mono",monospace;color:var(--ink3)}
+.trk{margin:0 14px 10px;background:#fff;border-radius:20px;padding:14px}
+.trk .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.trk .t b{font-size:14px}
+.trk .bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.trk .bar i{height:6px;border-radius:3px;background:var(--sunken)}
+.trk .bar i.d{background:var(--ink)}
+.trk .bar i.o{background:linear-gradient(90deg,var(--brand) 50%,var(--brandSoft) 50%);background-size:200% 100%;animation:fill 1.6s linear infinite}
+@keyframes fill{from{background-position:100% 0}to{background-position:0 0}}
+.trk .lb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;font-size:10px;color:var(--ink3);text-align:center}
+.trk .lb .o{color:var(--brand);font-weight:700}
+.feed{padding:0 14px;display:grid;gap:8px;overflow:hidden}
+.note{background:#fff;border-radius:20px;padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;line-height:1.55}
+.note .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sunken)}
+.note .ic svg{width:18px;height:18px}
+.note b{display:block;font-size:14px}
+.note time{font:500 11px "IBM Plex Mono",monospace;color:var(--ink3)}
+.note.new{box-shadow:inset 3px 0 0 var(--brand)}
+.note.new .ic{background:var(--brandSoft);color:var(--brand)}
+.note.ok .ic{background:var(--successSoft);color:#14713F}
+.unread{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--brand);color:#fff;font:600 11px "IBM Plex Sans",sans-serif;padding:0 6px}
+.tabbar{margin-top:auto;height:72px;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tabbar div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--ink3);position:relative}
+.tabbar div.on{color:var(--ink);font-weight:600}
+.tabbar svg{width:22px;height:22px}
+.tabbar .unread{position:absolute;top:10px;inset-inline-end:calc(50% - 22px);min-width:16px;height:16px;font-size:9.5px}
+.status{display:flex;gap:10px;flex-wrap:wrap}
+.status span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.status span i{width:8px;height:8px;border-radius:50%}
+.pins{display:flex;gap:18px}
+.pin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.pin svg{width:16px;height:16px}
+
+/* icons */
+.iconset{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.iconset{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.iconset div{background:#fff;border-radius:var(--r-small);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:11.5px;color:var(--ink2)}
+.iconset svg{width:26px;height:26px;color:var(--ink)}
+
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.motion{grid-template-columns:minmax(0,1fr)}}
+.motion .demo{height:90px;border-radius:var(--r-small);background:var(--sunken);position:relative;overflow:hidden;margin:12px 0}
+.motion .demo i{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--brand);inset-inline-start:14px;animation:slide var(--d) var(--ease) infinite alternate}
+@keyframes slide{to{inset-inline-start:calc(100% - 40px)}}
+
+/* voice */
+.voice table{width:100%;border-collapse:collapse;font-size:14.5px}
+.voice td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.voice td:first-child{width:50%}
+.voice tr:last-child td{border:0}
+.banned{display:flex;flex-wrap:wrap;gap:6px}
+.banned span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--dangerSoft);color:#A6261A;text-decoration:line-through}
+
+/* files */
+.files li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.files ul{list-style:none;margin:0;padding:0}
+.files code{font:500 12.5px "IBM Plex Mono",monospace;color:var(--brandStrong);direction:ltr}
+@media(max-width:600px){header.top .brandline small{display:none}}
+footer{padding:60px 0 50px;color:var(--ink3);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mk" viewBox="-16.0 -60.0 375.7 261.0"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <div class="brandline"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" height="26" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><span>تمّت</span><small class="lat" style="font-weight:500">Brand v1</small></div>
+  <nav><a href="#idea">الفكرة</a><a href="#logo">الشعار</a><a href="#color">الألوان</a><a href="#type">الخطوط</a><a href="#shape">الشكل والمسافات</a><a href="#components">المكوّنات</a><a href="#icons">الأيقونات</a><a href="#motion">الحركة</a><a href="#voice">النبرة</a><a href="#files">الملفات</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="cover">
+  <div class="card">
+    <div class="kicker"><b>v1</b>الهوية البصرية · 2026-12-28</div>
+    <h1 style="margin-top:14px">تمّت.<br><span>كل خطوة، واضحة.</span></h1>
+    <p class="lede" style="margin:18px 0 0">دليل موحّد لكل ما يُرى في تمّت: الشعار، والألوان، والخطوط، والأشكال، والمكوّنات، والحركة، والنبرة. أي شاشة أو عرض أو ملف يُبنى من هنا، ومن ملف الرموز <span class="mono">tokens.json</span> فقط.</p>
+    <div class="meta"><span class="tag">نموذج أولي</span><span class="tag">تطبيق العميل · بوابات الجهات · العروض</span><span class="tag">عربي أولاً · أرقام غربية</span></div>
+  </div>
+  <div class="stage"><div class="gridlines"></div><svg class="mk" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle class="d" cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle class="d" cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></svg></div>
+</div>
+
+<section id="idea">
+  <div class="kicker"><b>01</b>الفكرة</div>
+  <h2>علامة صح تقول: تمّت.</h2>
+  <p class="lede">اسم تمّت يعني أن الأمر انتهى على خير. الشعار علامة صح مبنية من حرف T، وفوقها نقطتا التاء لتقرأه بالعربية أيضاً. الشق الداخلي هو الطريق الذي تمشي فيه المطالبة، من الحادث إلى استلام السيارة.</p>
+  <div class="grid g3">
+    <div class="card"><h3>يطمّن</h3><p class="muted" style="margin:0">العميل جاي من حادث. كل شاشة تخفف عليه: لغة هادئة، مساحات واسعة، لا إنذارات ولا ألوان صارخة.</p></div>
+    <div class="card"><h3>واضح</h3><p class="muted" style="margin:0">التطبيق مركز إشعارات ومتابعة. في كل لحظة يعرف العميل وين وصلت سيارته، وش اللي صار، وش الخطوة الجاية.</p></div>
+    <div class="card"><h3>موثوق</h3><p class="muted" style="margin:0">أسود وأبيض في الأساس، ولون واحد للعلامة. الأرقام والبيانات بخط ثابت، وكل معلومة مصدرها ظاهر: نجم، الورشة، شركة التأمين.</p></div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="kicker"><b>02</b>الشعار</div>
+  <h2>الشعار الرسمي</h2>
+  <p class="lede">الشكل الأساسي هو المعتمد، وأضفنا له نقطتي التاء بلون العلامة الكوبالتي. بهذا صار مختلفاً عن شكله الأصلي، ويُقرأ «ت» من أول نظرة.</p>
+  <div class="logo-hero"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg></div>
+  <div class="anat">
+    <div><b>الجسم</b><small>القائم والشفرة المائلة. كل الأضلاع المائلة على زاوية واحدة: 32°.</small></div>
+    <div><b>الشق</b><small>نهاية دائرية بعرض 22 وحدة. لا يُملأ ولا يُغيّر اتجاهه.</small></div>
+    <div><b>النقطتان</b><small>نصف قطر 15 وحدة، والمسافة بين المركزين 38. لونهما الكوبالت، أو لون الشعار في النسخ أحادية اللون.</small></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="construct"><svg viewBox="-76.0 -120.0 495.7 381.0" aria-label="بناء الشعار"><rect x="-76.0" y="-120.0" width="495.7" height="381.0" fill="#F6F7F9"/><rect x="-16.0" y="-60.0" width="375.7" height="261.0" fill="#fff" stroke="#2F5BEA" stroke-width="1.2" stroke-dasharray="3 4"/><line x1="95.2" y1="-60" x2="-388.9" y2="245" stroke="#2F5BEA" stroke-width="1.2" stroke-dasharray="5 5" opacity=".55"/><line x1="296.2" y1="-60" x2="-187.9" y2="245" stroke="#2F5BEA" stroke-width="1.2" stroke-dasharray="5 5" opacity=".55"/><line x1="446.9" y1="-60" x2="-37.2" y2="245" stroke="#2F5BEA" stroke-width="1.2" stroke-dasharray="5 5" opacity=".55"/><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316" opacity=".92"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle cx="148.08" cy="-29.00" r="2" fill="#fff"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle cx="186.08" cy="-29.00" r="2" fill="#fff"/><text x="353.7" y="-68.0" font-size="13" fill="#2F5BEA" font-family="IBM Plex Mono" text-anchor="end" direction="ltr">32°</text><text x="-68.0" y="-102.0" font-size="12" fill="#5C616A" font-family="IBM Plex Sans Arabic">المسافة الآمنة = قطر النقطة × 2</text></svg></div>
+    <div class="card">
+      <h3>المسافة الآمنة والأحجام</h3>
+      <p class="muted">اترك حول الشعار مسافة تساوي <b>قطر النقطة مرتين</b> من كل جهة. لا يقترب منه نص ولا حافة.</p>
+      <div class="icons" style="margin-top:18px">
+        <figure><svg class="" viewBox="-16.0 -60.0 375.7 261.0" height="96" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><span>96 بكسل</span></figure>
+        <figure><svg class="" viewBox="-16.0 -60.0 375.7 261.0" height="48" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><span>48</span></figure>
+        <figure><svg class="" viewBox="-16.0 -60.0 375.7 261.0" height="32" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><span>32 · أقل حجم بالنقاط</span></figure>
+        <figure><svg class="" viewBox="-16.0 -16 375.7 217" height="20" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/></svg><span>20 · بدون نقاط</span></figure>
+      </div>
+      <p class="muted" style="margin-top:16px">تحت 32 بكسل تُحذف النقطتان (النسخة البسيطة)، لأنها تضيع وتصير ضجيجاً.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:30px 0 12px">النسخ</h3>
+  <div class="grid g4 variants">
+    <div class="v light"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><div class="lbl"><span>الأساسي</span><span class="lat">Ink + Cobalt</span></div></div>
+    <div class="v dark"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></svg><div class="lbl"><span>على الداكن</span><span class="lat">White + Cobalt 300</span></div></div>
+    <div class="v canvas"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#121316"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#121316"/></svg><div class="lbl"><span>أحادي أسود</span><span class="lat">Ink</span></div></div>
+    <div class="v brand"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#FFFFFF"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#FFFFFF"/></svg><div class="lbl"><span>أحادي أبيض</span><span class="lat">White</span></div></div>
+  </div>
+
+  <h3 style="margin:30px 0 12px">أيقونة التطبيق</h3>
+  <div class="card"><div class="icons">
+    <figure><svg viewBox="0 0 1024 1024" width="180" height="180" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#121316"/><g transform="translate(184.13 377.49) scale(1.9079)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></g></svg><span>iOS · 180</span></figure>
+    <figure><svg viewBox="0 0 1024 1024" width="180" height="180" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#EEF0F3"/><g transform="translate(184.13 377.49) scale(1.9079)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></g></svg><span>نسخة فاتحة</span></figure>
+    <figure><svg viewBox="0 0 1024 1024" width="96" height="96" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#121316"/><g transform="translate(184.13 377.49) scale(1.9079)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></g></svg><span>Android · 96</span></figure>
+    <figure><svg viewBox="0 0 1024 1024" width="48" height="48" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#121316"/><g transform="translate(184.13 377.49) scale(1.9079)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></g></svg><span>48</span></figure>
+    <figure><svg viewBox="0 0 1024 1024" width="29" height="29" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#121316"/><g transform="translate(184.13 377.49) scale(1.9079)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#FFFFFF"/><circle cx="148.08" cy="-29.00" r="15.0" fill="#7B98FF"/><circle cx="186.08" cy="-29.00" r="15.0" fill="#7B98FF"/></g></svg><span>إشعار · 29</span></figure>
+  </div></div>
+
+  <h3 style="margin:30px 0 12px">ممنوع</h3>
+  <div class="grid g4 donts">
+    <div class="d"><div class="box"><span class="x">×</span><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true" style="transform:rotate(-18deg)"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg></div><small>لا تُدِر الشعار ولا تقلبه، حتى في الواجهة العربية.</small></div>
+    <div class="d"><div class="box"><span class="x">×</span><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true" preserveAspectRatio="none" style="width:70%;height:40px"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg></div><small>لا تمطّه ولا تضغطه. التكبير دائماً بالتناسب.</small></div>
+    <div class="d"><div class="box"><span class="x">×</span><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#C62828"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#F9A825"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#F9A825"/></svg></div><small>لا ألوان أخرى ولا تدرجات. الأحمر ممنوع تماماً.</small></div>
+    <div class="d"><div class="box"><span class="x">×</span><svg class="" viewBox="-16.0 -60.0 375.7 261.0" aria-hidden="true" style="overflow:visible"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="none" stroke="#121316" stroke-width="6"/></svg></div><small>لا حدود خارجية ولا ظلال ولا توهّج.</small></div>
+  </div>
+</section>
+
+<section id="color">
+  <div class="kicker"><b>03</b>الألوان</div>
+  <h2>أبيض وأسود، ولون علامة واحد</h2>
+  <p class="lede">الأحمر انتهى. الأساس محايد (الحبر والقماش والسطح) كما في مرجع المالك، ولون العلامة <b>كوبالت تمّت</b> هو الوحيد. نستخدمه لما يخص المتابعة: نقطتا الشعار، والخطوة الحالية، والإشعار الجديد، والروابط، وحلقة التركيز. الزر الأساسي يبقى أسود.</p>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:#2F5BEA;color:#fff">كوبالت تمّت</div><div class="info"><b class="lat">Cobalt · brand</b><span class="mono">#2F5BEA</span><small>داكن: <span class="mono">#7B98FF</span> · تباين 5.1:1 على الأبيض</small></div></div>
+    <div class="sw"><div class="chip" style="background:#121316;color:#fff">الحبر</div><div class="info"><b class="lat">Ink · ink / action</b><span class="mono">#121316</span><small>النص والزر الأساسي والشعار</small></div></div>
+    <div class="sw"><div class="chip" style="background:#EEF0F3;color:#121316;box-shadow:inset 0 0 0 1px #E2E4E8">القماش</div><div class="info"><b class="lat">Canvas · canvas</b><span class="mono">#EEF0F3</span><small>خلفية كل الشاشات</small></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF;color:#121316;box-shadow:inset 0 0 0 1px #E2E4E8">السطح</div><div class="info"><b class="lat">Surface · surface</b><span class="mono">#FFFFFF</span><small>البطاقات والأوراق</small></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>درجات الكوبالت</h3><small>للحالات والخلفيات الخفيفة فقط. اللون المعتمد هو 600.</small>
+    <div class="scale"><div style="background:#F3F6FF;color:#1F3FB8">50</div><div style="background:#E7EDFF;color:#1F3FB8">100</div><div style="background:#C9D6FF;color:#1F3FB8">200</div><div style="background:#A9BCFF;color:#1F3FB8">300</div><div style="background:#7B98FF;color:#1F3FB8">400</div><div style="background:#4F74F5;color:#fff">500</div><div style="background:#2F5BEA;color:#fff">600 ●</div><div style="background:#1F3FB8;color:#fff">700</div><div style="background:#172E85;color:#fff">800</div></div>
+    <h3 style="margin-top:26px">النسبة على الشاشة</h3>
+    <div class="ratio"><div style="flex:64;background:#EEF0F3;color:#5C616A;box-shadow:inset 0 0 0 1px #E2E4E8">قماش وسطح 64%</div><div style="flex:24;background:#121316;color:#fff">حبر 24%</div><div style="flex:8;background:#2F5BEA;color:#fff">كوبالت 8%</div><div style="flex:4;background:#2FBF71;color:#fff;font-size:10px">4%</div></div>
+  </div>
+
+  <h3 style="margin:30px 0 12px">ألوان الحالة</h3>
+  <div class="pairs">
+    <div class="pair" style="background:#D8F6E5;color:#14713F">نجاح · تمّ<span>#2FBF71 / #D8F6E5</span></div>
+    <div class="pair" style="background:#FCF0CC;color:#7A5900">انتظار · تنبيه<span>#E9A800 / #FCF0CC</span></div>
+    <div class="pair" style="background:#FDE1DC;color:#A6261A">خطأ فقط<span>#EE3F2C / #FDE1DC</span></div>
+    <div class="pair" style="background:#E7EDFF;color:#1F3FB8">جديد · الخطوة الحالية<span>#2F5BEA / #E7EDFF</span></div>
+  </div>
+  <p class="muted" style="margin-top:12px">الأحمر للخطأ وحده: ما يحدث في رحلة العميل ليس خطأ، فلا يظهر بالأحمر أبداً. الحادث نفسه لا يُعرض بلون إنذار.</p>
+
+  <h3 style="margin:30px 0 12px">الوضع الداكن</h3>
+  <div class="pairs">
+    <div class="pair" style="background:#0D0E10;color:#F3F4F6">قماش<span>#0D0E10</span></div>
+    <div class="pair" style="background:#17191C;color:#F3F4F6">سطح<span>#17191C</span></div>
+    <div class="pair" style="background:#7B98FF;color:#0D0E10">كوبالت داكن<span>#7B98FF</span></div>
+    <div class="pair" style="background:#16204A;color:#A9BCFF">كوبالت خفيف داكن<span>#16204A</span></div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="kicker"><b>04</b>الخطوط</div>
+  <h2>عائلة واحدة: IBM Plex</h2>
+  <p class="lede">العربي <span class="lat">IBM Plex Sans Arabic</span>، واللاتيني <span class="lat">IBM Plex Sans</span>، والبيانات الثابتة (رقم الهيكل، اللوحة، رقم البلاغ، المطالبة) <span class="lat">IBM Plex Mono</span>. الأرقام غربية دائماً.</p>
+  <div class="specimen">
+    <div class="card"><div class="big-aa">تمّت Aa 123</div>
+      <div class="weights"><span style="font-weight:300">خفيف 300</span><span style="font-weight:400">عادي 400</span><span style="font-weight:500">متوسط 500</span><span style="font-weight:600">شبه عريض 600</span><span style="font-weight:700">عريض 700</span></div></div>
+    <div class="card"><h3>البيانات بخط ثابت</h3>
+      <p style="margin:8px 0"><small>رقم الهيكل</small><br><span class="mono" style="font-size:20px">4T1B11HK5NU123456</span></p>
+      <p style="margin:8px 0"><small>رقم بلاغ نجم · المطالبة</small><br><span class="mono" style="font-size:18px">ACC-24-118 · CLM-7F3A21</span></p>
+      <p style="margin:12px 0 0"><span class="plate"><span>أ ب ج</span><span class="mono">1234</span></span></p></div>
+  </div>
+  <div class="card tscale" style="margin-top:16px">
+    <div class="row"><small>display 44 · 300</small><span style="font-size:44px;font-weight:300;line-height:1.25">سيارتك جاهزة</span><small>عناوين الحالة</small></div>
+    <div class="row"><small>title 22 · 600</small><span style="font-size:22px;font-weight:600">تم استلام السيارة</span><small>عنوان الشاشة</small></div>
+    <div class="row"><small>headline 17 · 600</small><span style="font-size:17px;font-weight:600">ورشة الملقا (تجريبية)</span><small>عنوان البطاقة</small></div>
+    <div class="row"><small>body 16 · 400</small><span style="font-size:16px">الورشة رفعت تقرير قسم الدهان، وتقدر تشوفه من هنا.</span><small>النص</small></div>
+    <div class="row"><small>caption 13 · 400</small><span style="font-size:13px;color:var(--ink2)">الثلاثاء 13:20 · من الورشة</span><small>الوقت والمصدر</small></div>
+    <div class="row"><small>micro 11 · 500</small><span style="font-size:11px;font-weight:500">جديد</span><small>الشارات</small></div>
+  </div>
+</section>
+
+<section id="shape">
+  <div class="kicker"><b>05</b>الشكل والمسافات</div>
+  <h2>ناعم، دائري، ومرتب على شبكة 4</h2>
+  <div class="grid g2">
+    <div class="card"><h3>الزوايا</h3><p class="muted">البطاقات 26، والأوراق المنبثقة 34، والعناصر الصغيرة 12، والأزرار والشارات دائرية بالكامل.</p>
+      <div class="radii"><div style="border-radius:12px">small 12</div><div style="border-radius:26px">card 26</div><div style="border-radius:34px">sheet 34</div><div style="border-radius:999px">pill 999</div></div></div>
+    <div class="card"><h3>المسافات</h3><p class="muted">كل المسافات من هذه القيم فقط.</p>
+      <div class="spacing"><div><i style="height:8px"></i>xxs 4</div><div><i style="height:16px"></i>xs 8</div><div><i style="height:24px"></i>s 12</div><div><i style="height:32px"></i>m 16</div><div><i style="height:40px"></i>l 20</div><div><i style="height:48px"></i>xl 24</div><div><i style="height:64px"></i>xxl 32</div></div></div>
+  </div>
+  <div class="card" style="margin-top:16px;background:var(--canvas);box-shadow:none"><h3>الظلال</h3><p class="muted">ظلال هادئة للعمق فقط، بدون توهّج.</p>
+    <div class="shadows"><div style="box-shadow:0 2px 6px rgba(18,19,22,.05)">ambient</div><div style="box-shadow:0 14px 34px rgba(18,19,22,.08)">card</div><div style="box-shadow:0 18px 40px rgba(18,19,22,.18)">float</div></div></div>
+</section>
+
+<section id="components">
+  <div class="kicker"><b>06</b>المكوّنات</div>
+  <h2>تطبيق العميل: مركز إشعارات ومتابعة</h2>
+  <p class="lede">كل عنصر في تطبيق العميل موجود ليبقيه على اطلاع. الأزرار قليلة، وتخدم المتابعة: اختيار الورشة، والحجز، وطلب السطحة، وفتح التقرير.</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="phone"><div class="scr">
+      <div class="sb"><span class="lat">9:41</span><span class="lat">5G</span></div>
+      <div class="hd"><svg class="" viewBox="-16.0 -60.0 375.7 261.0" height="22" aria-hidden="true"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="#121316"/><circle class="" cx="148.08" cy="-29.00" r="15.0" fill="#2F5BEA"/><circle class="" cx="186.08" cy="-29.00" r="15.0" fill="#2F5BEA"/></svg><b>مطالبتي</b><small>CLM-7F3A21</small></div>
+      <div class="trk"><div class="t"><b>الإصلاح</b><span class="muted">الخطوة 5 من 6</span></div>
+        <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="o"></i><i></i></div>
+        <div class="lb"><span>البلاغ</span><span>الورشة</span><span>الاستلام</span><span>الاعتماد</span><span class="o">الإصلاح</span><span>جاهزة</span></div></div>
+      <div class="feed">
+        <div class="note new"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 00-5 5L3 17l4 4 6-6a4 4 0 005-5l-3 3-3-1-1-3z"/></svg></span><div><b>انتقلت السيارة لقسم الدهان</b>الورشة رفعت تقرير قسم السمكرة.<br><time>الاثنين 16:05</time></div></div>
+        <div class="note ok"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>انتهت السيارة من قسم السمكرة</b><time>الاثنين 15:40</time></div></div>
+        <div class="note"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0118 0z"/><path d="M12 12v6a2 2 0 01-4 0"/></svg></span><div><b>اعتمدت شركة التأمين الإصلاح وقطع الغيار</b><time>الأحد 08:10</time></div></div>
+        <div class="note"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l2-5h10l2 5"/><rect x="3" y="13" width="18" height="5" rx="2"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg></span><div><b>تم استلام السيارة</b>ورشة الملقا (تجريبية)<br><time>الأربعاء 10:05</time></div></div>
+      </div>
+      <div class="tabbar"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span>مطالبتي</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><span>الإشعارات</span><span class="unread">2</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>المستندات</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span>حسابي</span></div></div>
+    </div></div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><h3>الأزرار</h3><p class="muted">الأساسي أسود دائماً، والكوبالت لزر واحد يخص المتابعة إذا احتجنا. الارتفاع 56.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary">تأكيد الحجز</button><button class="btn secondary">بدون سطحة</button><button class="btn brand">عرض تقرير الورشة</button></div>
+        <div style="display:flex;gap:12px;margin-top:14px"><span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg></span><span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div>
+      <div class="card"><h3>الشارات والاختيارات</h3>
+        <div class="chips"><span>الثلاثاء 29</span><span class="on">الأربعاء 30</span><span>الخميس 31</span><span>10:00</span></div>
+        <div class="status" style="margin-top:14px"><span style="background:#D8F6E5;color:#14713F"><i style="background:#2FBF71"></i>تم</span><span style="background:#E7EDFF;color:#1F3FB8"><i style="background:#2F5BEA"></i>جارٍ الآن</span><span style="background:#FCF0CC;color:#7A5900"><i style="background:#E9A800"></i>بانتظار الاعتماد</span><span style="background:var(--sunken);color:var(--ink2)"><i style="background:#9DA2AA"></i>لاحقاً</span></div></div>
+      <div class="card"><h3>دبابيس الحالة</h3><p class="muted">على صورة السيارة ومكان الضرر.</p>
+        <div class="pins"><span class="pin" style="background:#2FBF71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pin" style="background:#2F5BEA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a5 5 0 00-6.3 6.3L3 16l5 5 5.7-5.7A5 5 0 0020 9l-3 3-3-1-1-3z"/></svg></span><span class="pin" style="background:#E9A800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div></div>
+      <div class="card"><h3>قواعد الإشعار</h3><p class="muted" style="margin:0">كل إشعار فيه: ما حدث، ومن الجهة، ومتى. الجديد يأخذ خط الكوبالت على الجانب، والمكتمل أخضر. لا عدّاد تنازلي ولا مهل ظاهرة للعميل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="icons">
+  <div class="kicker"><b>07</b>الأيقونات</div>
+  <h2>خط واحد، أطراف دائرية</h2>
+  <p class="lede">شبكة 24، وسُمك الخط 1.8، وأطراف ووصلات دائرية. لكل جهة أيقونة ثابتة، بلون الحبر، وتأخذ الكوبالت فقط عندما تكون الخطوة الحالية.</p>
+  <div class="iconset"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>نجم</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/></svg><span>منصة تمّت</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l2-5h10l2 5"/><rect x="3" y="13" width="18" height="5" rx="2"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg><span>العميل</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V8H2z"/><path d="M13 11h4l3 3v2h-7"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><span>السطحة</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 00-5 5L3 17l4 4 6-6a4 4 0 005-5l-3 3-3-1-1-3z"/></svg><span>الورشة</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>المورّد</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0118 0z"/><path d="M12 12v6a2 2 0 01-4 0"/></svg><span>شركة التأمين</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><span>إشعار</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span>مطالبتي</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>مستند</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span>حسابي</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>اتصال</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>موقع</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تم</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a5 5 0 00-6.3 6.3L3 16l5 5 5.7-5.7A5 5 0 0020 9l-3 3-3-1-1-3z"/></svg><span>إصلاح</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>انتظار</span></div></div>
+</section>
+
+<section id="motion">
+  <div class="kicker"><b>08</b>الحركة</div>
+  <h2>هادئة وقصيرة ولها معنى</h2>
+  <p class="lede">الحركة تشرح ما تغيّر: إشعار وصل، خطوة انتقلت، شاشة فتحت. منحنى واحد للجميع <span class="mono">cubic-bezier(.2,.7,.2,1)</span>، وتُلغى كلها عند تفعيل «تقليل الحركة».</p>
+  <div class="motion">
+    <div class="card"><h3>سريع · <span class="mono">150ms</span></h3><div class="demo" style="--d:.15s"><i></i></div><small>الضغط والتبديل والشارات</small></div>
+    <div class="card"><h3>أساسي · <span class="mono">250ms</span></h3><div class="demo" style="--d:.25s"><i></i></div><small>دخول الإشعار والبطاقات</small></div>
+    <div class="card"><h3>بطيء · <span class="mono">400ms</span></h3><div class="demo" style="--d:.4s"><i></i></div><small>الانتقال بين الخطوات والشاشات</small></div>
+  </div>
+</section>
+
+<section id="voice">
+  <div class="kicker"><b>09</b>النبرة والكتابة</div>
+  <h2>نكلّم العميل كأننا جنبه</h2>
+  <div class="grid g2 voice" style="align-items:start">
+    <div class="card"><table>
+      <tr><td><span class="tag do">نعم</span><br>سُجّل حادث على سيارتك. الحمد لله على السلامة.</td><td><span class="tag dont">لا</span><br>تم تسجيل حادث مروري. يرجى اتخاذ الإجراء.</td></tr>
+      <tr><td><span class="tag do">نعم</span><br>انتقلت السيارة لقسم الدهان.</td><td><span class="tag dont">لا</span><br>تحديث الحالة: 4/7.</td></tr>
+      <tr><td><span class="tag do">نعم</span><br>ما قدرنا نرسل الحجز. جرّب مرة ثانية، أو اختر وقت آخر.</td><td><span class="tag dont">لا</span><br>حدث خطأ.</td></tr>
+      <tr><td><span class="tag do">نعم</span><br>نسبة المسؤولية من نجم.</td><td><span class="tag dont">لا</span><br>أنت المخطئ.</td></tr>
+    </table></div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><h3>القواعد</h3><ul class="muted" style="margin:0;padding-inline-start:18px">
+        <li>جمل قصيرة، وفعل واضح، والجهة دائماً مذكورة.</li>
+        <li>الخطأ يقول ما حدث، وما الخطوة التالية.</li>
+        <li>نجم وحده يصدر نسبة المسؤولية، وتمّت لا تحسبها.</li>
+        <li>أرقام غربية، والواجهة من اليمين لليسار، وصور السيارة من اليسار لليمين.</li>
+        <li>أسماء الجهات في العروض تجريبية، ولا نستخدم شعار نجم.</li></ul></div>
+      <div class="card"><h3>كلمات ممنوعة</h3><div class="banned"><span>المخطئ</span><span>غلطتك</span><span>مذنب</span><span>اعترف</span><span>لوم</span><span class="lat">oops</span><span class="lat">awesome</span><span class="lat">amazing</span><span class="lat">seamless</span><span class="lat">effortless</span><span class="lat">smart</span><span class="lat">magic</span><span class="lat">just</span><span class="lat">simply</span><span class="lat">easy</span><span class="lat">AI-powered</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="kicker"><b>10</b>الملفات</div>
+  <h2>كل ما تحتاجه في المستودع</h2>
+  <div class="card files"><ul>
+    <li><span>الشعار الأساسي</span><code>docs/design/brand/logo/tammat-mark.svg</code></li>
+    <li><span>أحادي أسود · أحادي أبيض · على الداكن</span><code>tammat-mark-black.svg · -white.svg · -on-dark.svg</code></li>
+    <li><span>أيقونة التطبيق (داكنة وفاتحة)</span><code>tammat-app-icon.svg · tammat-app-icon-light.svg</code></li>
+    <li><span>الشكل الأصلي بدون نقاط (للأحجام الصغيرة)</span><code>tammat-mark-original.svg</code></li>
+    <li><span>هندسة الشعار (المسار والنقاط)</span><code>logo/mark-geometry.json</code></li>
+    <li><span>الرموز: الألوان والخطوط والحركة</span><code>packages/design-tokens/tokens.json</code></li>
+    <li><span>متغيرات CSS المولّدة</span><code>--t-brand · --t-brandSoft · --t-brandStrong · --t-focus</code></li>
+  </ul></div>
+</section>
+</main>
+<footer class="wrap">هوية تمّت البصرية · الإصدار 1 · 2026-12-28 · نموذج أولي. الأسماء والجهات في الأمثلة تجريبية.</footer>
+</body>
+</html>
