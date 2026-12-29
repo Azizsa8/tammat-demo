@@ -192,8 +192,29 @@ small,.muted{color:var(--ink2)}
 footer{padding:60px 0 50px;color:var(--ink3);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="kpb-css">
+.kpb{--kg:#134F1A;--kl:#B4F06E;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;text-decoration:none;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif;line-height:1.15;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;direction:rtl}
+.kpb:hover{transform:translateY(-1px)}
+.kpb:focus-visible{outline:3px solid var(--kl);outline-offset:3px}
+.kpb-tile{width:30px;height:30px;border-radius:9px;background:var(--kl);display:grid;place-items:center;flex:none}
+.kpb-tile svg{width:19px;height:17px;color:var(--kg)}
+.kpb-t{display:flex;flex-direction:column}
+.kpb-t small{font-size:10.5px;font-weight:500;letter-spacing:.02em;opacity:.72;font-family:"IBM Plex Sans",system-ui,sans-serif;direction:ltr;text-align:right}
+.kpb-t b{font-size:14px;font-weight:700}
+.kpb-t b i{font-style:normal;font-weight:600;opacity:.6;font-size:12px;margin-inline-start:5px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.kpb.light{background:#fff;color:var(--kg);box-shadow:inset 0 0 0 1px rgba(19,79,26,.16),0 6px 18px -12px rgba(19,79,26,.45)}
+.kpb.light:hover{box-shadow:inset 0 0 0 1px rgba(19,79,26,.32),0 10px 22px -12px rgba(19,79,26,.55)}
+.kpb.dark{background:rgba(255,255,255,.06);color:#F3F4F6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.kpb.dark:hover{box-shadow:inset 0 0 0 1px rgba(180,240,110,.55)}
+.kpb-band{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:22px 16px;margin:0 auto}
+.kpb-band span{font-size:13px;opacity:.7}
+.kpb.sm{padding:4px 10px 4px 4px;gap:8px}.kpb.sm .kpb-tile{width:24px;height:24px;border-radius:7px}.kpb.sm .kpb-tile svg{width:15px;height:13px}.kpb.sm .kpb-t small{font-size:9.5px}.kpb.sm .kpb-t b{font-size:12.5px}
+@media(max-width:720px){.sv-top .kpb .kpb-t{display:none}.sv-top .kpb{padding:4px}}
+.kpb-band .kpb{padding:8px 20px 8px 8px;gap:12px}.kpb-band .kpb-tile{width:42px;height:42px;border-radius:12px}.kpb-band .kpb-tile svg{width:27px;height:24px}.kpb-band .kpb-t small{font-size:11.5px}.kpb-band .kpb-t b{font-size:17px}.kpb-band span{font-size:14px}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kpb-mk" viewBox="0 0 69 62" fill="currentColor"><path d="M32.166 39.2913V7.44531H39.6016V39.2913H32.166Z"/><path d="M51.7577 20.2867C50.5018 21.3492 50.4564 23.2714 51.6598 24.3937L61.8581 33.9018L56.7864 39.3412L46.5882 29.833C42.1278 25.6759 42.2973 18.5579 46.9487 14.6157L64.1933 0L69 5.67339L51.7553 20.2891L51.7577 20.2867Z"/><path d="M38.3245 46.4615C40.538 44.248 43.5395 43.0063 46.6675 43.0063H64.1724V50.4419H46.6675C45.5094 50.4419 44.3991 50.9028 43.5824 51.7194L37.1641 58.1378C34.9506 60.3512 31.9491 61.5953 28.8187 61.5953H16.8105V54.1597H28.8187C29.9768 54.1597 31.0871 53.6989 31.9062 52.8822L38.3245 46.4639V46.4615Z"/><path d="M18.2929 14.8784H3.7154V7.44287H18.2929C29.4223 7.44287 32.4859 22.7414 22.2136 27.0251L11.0579 31.6789C8.86347 32.5935 7.43558 34.7377 7.43558 37.1159C7.43558 40.3681 10.0717 43.0066 13.3263 43.0066H28.4505V50.4422H13.3263C5.96709 50.4422 0 44.4751 0 37.1159C0 31.7386 3.23307 26.8866 8.19728 24.8164L19.353 20.1626C22.1253 19.0069 21.2991 14.8784 18.2952 14.8784H18.2929Z"/><path d="M17.6172 32.1758H24.7304V39.289H17.6172V32.1758Z"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="mk" viewBox="-16.0 -60.0 375.7 261.0"><path d="M6.00 0.00L114.24 0.00Q159.16 0.00 121.18 23.99L56.14 65.08A11.0 11.0 0 0 0 67.86 83.70L200.27 0.46Q201.00 0.00 201.86 0.00L330.87 0.00Q351.65 0.00 334.07 11.08L58.98 184.38Q58.00 185.00 56.85 185.00L6.00 185.00Q0.00 185.00 0.00 179.00L0.00 6.00Q0.00 0.00 6.00 0.00Z" fill="currentColor"/></symbol>
 </defs></svg>
@@ -435,6 +456,7 @@ footer{padding:60px 0 50px;color:var(--ink3);font-size:13px}
   </ul></div>
 </section>
 </main>
-<footer class="wrap">هوية تمّت البصرية · الإصدار 1 · 2026-12-28 · نموذج أولي. الأسماء والجهات في الأمثلة تجريبية.</footer>
+<div class="wrap" style="padding-top:56px"><div class="kpb-band"><span>نموذج تمّت يعمل بتقنية</span><a class="kpb light " href="https://karage.co/" target="_blank" rel="noopener" aria-label="Powered by Karage"><span class="kpb-tile"><svg><use href="#kpb-mk"/></svg></span><span class="kpb-t"><small>Powered by</small><b>كراج<i>Karage</i></b></span></a></div></div>
+<footer class="wrap" style="padding-top:20px">هوية تمّت البصرية · الإصدار 1 · 2026-12-28 · نموذج أولي. الأسماء والجهات في الأمثلة تجريبية.</footer>
 </body>
 </html>
