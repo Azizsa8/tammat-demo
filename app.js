@@ -273,7 +273,7 @@
       level += ((voiceSpeaking ? 1 : 0.35) - level) * 0.05;
       const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.3;
       const g = x.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.8);
-      g.addColorStop(0, "rgba(224,74,93,.45)"); g.addColorStop(1, "rgba(224,74,93,0)");
+      g.addColorStop(0, "rgba(180,240,110,.45)"); g.addColorStop(1, "rgba(180,240,110,0)");
       x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.8, 0, Math.PI * 2); x.fill();
       for (let k = 0; k < 4; k++) {
         x.beginPath();
@@ -288,7 +288,7 @@
         x.lineWidth = k === 0 ? 2 : 1.4; x.stroke();
       }
       const core = x.createRadialGradient(cx - R * 0.3, cy - R * 0.3, 2, cx, cy, R);
-      core.addColorStop(0, "#f0707f"); core.addColorStop(0.6, "#ad1829"); core.addColorStop(1, "#4a0812");
+      core.addColorStop(0, "#C9F59A"); core.addColorStop(0.6, "#163300"); core.addColorStop(1, "#0B1A00");
       x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R * (0.92 + level * 0.04 * Math.sin(t * 9)), 0, Math.PI * 2); x.fill();
       if (!reduced) requestAnimationFrame(frame);
     }
