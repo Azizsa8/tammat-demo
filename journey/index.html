@@ -390,10 +390,17 @@ body{background-image:radial-gradient(rgba(173,24,41,.07) 1px,transparent 1.2px)
 .kpb.sm{padding:4px 10px 4px 4px;gap:8px}.kpb.sm .kpb-tile{width:24px;height:24px;border-radius:7px}.kpb.sm .kpb-tile svg{width:15px;height:13px}.kpb.sm .kpb-t small{font-size:9.5px}.kpb.sm .kpb-t b{font-size:12.5px}
 @media(max-width:720px){.sv-top .kpb .kpb-t{display:none}.sv-top .kpb{padding:4px}}
 .kpb-band .kpb{padding:8px 20px 8px 8px;gap:12px}.kpb-band .kpb-tile{width:42px;height:42px;border-radius:12px}.kpb-band .kpb-tile svg{width:27px;height:24px}.kpb-band .kpb-t small{font-size:11.5px}.kpb-band .kpb-t b{font-size:17px}.kpb-band span{font-size:14px}
+.kpb-fix{position:fixed;right:18px;bottom:18px;z-index:39;animation:kpbIn .5s cubic-bezier(.2,.7,.2,1) .6s both}
+.kpb-fix .kpb{box-shadow:inset 0 0 0 1px rgba(19,79,26,.18),0 14px 32px -14px rgba(19,79,26,.55)}
+@keyframes kpbIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.kpb-fix{right:12px;bottom:12px}.kpb-fix .kpb{padding:4px 10px 4px 4px;gap:8px}.kpb-fix .kpb-tile{width:26px;height:26px;border-radius:8px}.kpb-fix .kpb-tile svg{width:16px;height:14px}.kpb-fix .kpb-t small{font-size:9px}.kpb-fix .kpb-t b{font-size:12.5px}.kpb-fix .kpb-t b i{display:none}}
+@media (prefers-reduced-motion:reduce){.kpb-fix{animation:none}}
+@media print{.kpb-fix{display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kpb-mk" viewBox="0 0 69 62" fill="currentColor"><path d="M32.166 39.2913V7.44531H39.6016V39.2913H32.166Z"/><path d="M51.7577 20.2867C50.5018 21.3492 50.4564 23.2714 51.6598 24.3937L61.8581 33.9018L56.7864 39.3412L46.5882 29.833C42.1278 25.6759 42.2973 18.5579 46.9487 14.6157L64.1933 0L69 5.67339L51.7553 20.2891L51.7577 20.2867Z"/><path d="M38.3245 46.4615C40.538 44.248 43.5395 43.0063 46.6675 43.0063H64.1724V50.4419H46.6675C45.5094 50.4419 44.3991 50.9028 43.5824 51.7194L37.1641 58.1378C34.9506 60.3512 31.9491 61.5953 28.8187 61.5953H16.8105V54.1597H28.8187C29.9768 54.1597 31.0871 53.6989 31.9062 52.8822L38.3245 46.4639V46.4615Z"/><path d="M18.2929 14.8784H3.7154V7.44287H18.2929C29.4223 7.44287 32.4859 22.7414 22.2136 27.0251L11.0579 31.6789C8.86347 32.5935 7.43558 34.7377 7.43558 37.1159C7.43558 40.3681 10.0717 43.0066 13.3263 43.0066H28.4505V50.4422H13.3263C5.96709 50.4422 0 44.4751 0 37.1159C0 31.7386 3.23307 26.8866 8.19728 24.8164L19.353 20.1626C22.1253 19.0069 21.2991 14.8784 18.2952 14.8784H18.2929Z"/><path d="M17.6172 32.1758H24.7304V39.289H17.6172V32.1758Z"/></symbol></svg>
+<div class="kpb-fix"><a class="kpb light" href="https://karage.co/" target="_blank" rel="noopener" aria-label="Powered by Karage"><span class="kpb-tile"><svg><use href="#kpb-mk"/></svg></span><span class="kpb-t"><small>Powered by</small><b>كراج<i>Karage</i></b></span></a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 7.5l7.4 4.25v8.5L16 24.5l-7.4-4.25v-8.5z" fill="currentColor"/></symbol></svg>
 <header><div class="wrap">
   <a class="logo" href="#top"><svg class="mark"><use href="#mk"/></svg><span>تمّت<small>TAMMAT</small></span></a>
